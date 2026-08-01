@@ -5,437 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wheljori Fouche - Human Physiology</title>
   <style>
-    /* Reset & Base */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --sky:       #d6eaf8;
-      --sky-mid:   #aed6f1;
-      --sky-deep:  #85c1e9;
-      --white:     #ffffff;
-      --navy:      #1a3c5e;
-      --navy-soft: #2e6da4;
-      --text:      #1c2e40;
-      --muted:     #5b7fa0;
-      --radius:    12px;
-      --shadow:    0 4px 20px rgba(26,60,94,.10);
+      --sky: #d6eaf8; --sky-mid: #aed6f1; --sky-deep: #85c1e9;
+      --white: #ffffff; --navy: #1a3c5e; --navy-soft: #2e6da4;
+      --text: #1c2e40; --muted: #5b7fa0; --radius: 12px;
+      --shadow: 0 4px 20px rgba(26,60,94,.10);
     }
-
     html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--sky); color: var(--text); line-height: 1.6; }
 
-    body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: var(--sky);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    /* Biology background pattern */
-    .bio-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .bio-bg svg {
-      width: 100%; height: 100%;
-    }
-
-    /* Floating animation for bio icons */
-    @keyframes floatA {
-re      0%,100% { transform: translateY(0px) rotate(0deg); opacity: .7; }
-      50%      { transform: translateY(-18px) rotate(8deg); opacity: .9; }
-    }
-    @keyframes floatB {
-      0%,100% { transform: translateY(0px) rotate(0deg); opacity: .6; }
-      50%      { transform: translateY(14px) rotate(-6deg); opacity: .85; }
-    }
-    @keyframes floatC {
-      0%,100% { transform: translateY(0px) rotate(0deg); opacity: .55; }
-      50%      { transform: translateY(-10px) rotate(12deg); opacity: .8; }
-    }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-
+    /* Biology background */
+    .bio-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .bio-bg svg { width: 100%; height: 100%; }
+    @keyframes floatA { 0%,100%{transform:translateY(0) rotate(0deg);opacity:.7} 50%{transform:translateY(-18px) rotate(8deg);opacity:.9} }
+    @keyframes floatB { 0%,100%{transform:translateY(0) rotate(0deg);opacity:.6} 50%{transform:translateY(14px) rotate(-6deg);opacity:.85} }
+    @keyframes floatC { 0%,100%{transform:translateY(0) rotate(0deg);opacity:.55} 50%{transform:translateY(-10px) rotate(12deg);opacity:.8} }
     .bio-icon { animation: floatA 7s ease-in-out infinite; }
-    .bio-icon:nth-child(2n)  { animation: floatB 9s ease-in-out infinite; }
-    .bio-icon:nth-child(3n)  { animation: floatC 11s ease-in-out infinite; }
-    .bio-icon:nth-child(5n)  { animation: floatA 13s ease-in-out infinite; }
+    .bio-icon:nth-child(2n) { animation: floatB 9s ease-in-out infinite; }
+    .bio-icon:nth-child(3n) { animation: floatC 11s ease-in-out infinite; }
+    .bio-icon:nth-child(5n) { animation: floatA 13s ease-in-out infinite; }
 
-    /* Make all content sit above background */
-    nav     { position: relative; z-index: 1; background: rgba(214, 234, 248, 0.82) !important; }
-    section { position: relative; z-index: 1; }
-    footer  { position: relative; z-index: 1; }
-
-    #about   { background: rgba(255,255,255,0.82) !important; }
-    #skills  { background: rgba(214,234,248,0.75) !important; }
-    #research{ background: rgba(255,255,255,0.82) !important; }
-    #contact { background: rgba(214,234,248,0.75) !important; }
+    /* Layering */
+    nav, section, footer { position: relative; z-index: 1; }
     #hero    { background: transparent !important; }
+    #about   { background: rgba(255,255,255,0.88) !important; }
+    #skills  { background: rgba(214,234,248,0.82) !important; }
+    #research{ background: rgba(255,255,255,0.88) !important; }
+    #contact { background: rgba(214,234,248,0.82) !important; }
+
+    /* Nav */
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(214, 234, 248, 0.85);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(214,234,248,0.88);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--sky-mid);
-      padding: 0 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 60px;
+      padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px;
     }
-
     .nav-logo { font-weight: 700; font-size: 1.1rem; color: var(--navy); letter-spacing: .02em; }
-
     .nav-links { display: flex; gap: 2rem; list-style: none; }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--navy-soft);
-      font-size: .92rem;
-      font-weight: 600;
-      letter-spacing: .03em;
-      transition: color .2s;
-    }
+    .nav-links a { text-decoration: none; color: var(--navy-soft); font-size: .92rem; font-weight: 600; letter-spacing: .03em; transition: color .2s; }
     .nav-links a:hover { color: var(--navy); }
 
     /* Hero */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 5rem 1.5rem 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      background: var(--white);
-      color: var(--navy-soft);
-      font-size: .82rem;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      padding: .35rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--sky-deep);
-      margin-bottom: 1.5rem;
-      box-shadow: var(--shadow);
-    }
-
-    .hero-avatar {
-      width: 140px; height: 140px;
-      border-radius: 50%;
-      margin: 0 auto 1.8rem;
-      border: 5px solid var(--white);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .hero-avatar img {
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 140px; height: 140px;
-      object-fit: cover;
-      object-position: center top;
-      transform: translate(-50%, -50%) rotate(90deg);
-    }
-
-    #hero h1 {
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -.02em;
-      margin-bottom: .5rem;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(.95rem, 2.2vw, 1.15rem);
-      color: var(--navy-soft);
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .hero-tagline {
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 1rem;
-      margin: 0 auto 2.5rem;
-    }
-
+    #hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5rem 1.5rem 4rem; }
+    .hero-badge { display: inline-flex; align-items: center; gap: .5rem; background: var(--white); color: var(--navy-soft); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .35rem 1rem; border-radius: 999px; border: 1px solid var(--sky-deep); margin-bottom: 1.5rem; box-shadow: var(--shadow); }
+    .hero-avatar { width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 1.8rem; border: 5px solid var(--white); box-shadow: var(--shadow); overflow: hidden; position: relative; flex-shrink: 0; }
+    .hero-avatar img { position: absolute; top: 50%; left: 50%; width: 140px; height: 140px; object-fit: cover; object-position: center top; transform: translate(-50%, -50%) rotate(90deg); }
+    #hero h1 { font-size: clamp(2.4rem,6vw,4rem); font-weight: 800; color: var(--navy); letter-spacing: -.02em; margin-bottom: .5rem; }
+    .hero-subtitle { font-size: clamp(.95rem,2.2vw,1.15rem); color: var(--navy-soft); font-weight: 500; margin-bottom: 1rem; }
+    .hero-tagline { max-width: 560px; color: var(--muted); font-size: 1rem; margin: 0 auto 2.5rem; }
     .hero-cta { display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-
-    .btn {
-      display: inline-block;
-      padding: .75rem 1.8rem;
-      border-radius: 999px;
-      font-size: .92rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform .2s, box-shadow .2s;
-      cursor: pointer;
-      border: none;
-    }
+    .btn { display: inline-block; padding: .75rem 1.8rem; border-radius: 999px; font-size: .92rem; font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s; cursor: pointer; border: none; }
     .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,60,94,.18); }
     .btn-primary { background: var(--navy); color: var(--white); }
     .btn-outline  { background: var(--white); color: var(--navy); border: 2px solid var(--navy); }
 
-    /* Section Shared */
+    /* Sections shared */
     section { padding: 5rem 1.5rem; }
     .container { max-width: 960px; margin: 0 auto; }
-
-    .section-label {
-      text-align: center;
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--navy-soft);
-      margin-bottom: .6rem;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 1rem;
-      letter-spacing: -.02em;
-    }
-
-    .section-divider {
-      width: 48px; height: 4px;
-      background: var(--sky-deep);
-      border-radius: 999px;
-      margin: 0 auto 3rem;
-    }
+    .section-label { text-align: center; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--navy-soft); margin-bottom: .6rem; }
+    .section-title { text-align: center; font-size: clamp(1.7rem,4vw,2.5rem); font-weight: 800; color: var(--navy); margin-bottom: 1rem; letter-spacing: -.02em; }
+    .section-divider { width: 48px; height: 4px; background: var(--sky-deep); border-radius: 999px; margin: 0 auto 3rem; }
 
     /* About */
-    #about { background: var(--white); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
     .about-left { display: flex; flex-direction: column; gap: 1.2rem; }
-
-    .about-card {
-      background: var(--sky);
-      border-radius: var(--radius);
-      padding: 1.8rem 1.5rem;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
+    .about-card { background: rgba(214,234,248,0.9); border-radius: var(--radius); padding: 1.8rem 1.5rem; text-align: center; box-shadow: var(--shadow); }
     .about-icon { font-size: 2.8rem; margin-bottom: .6rem; }
-
     .about-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: .35rem; }
     .about-card p  { font-size: .85rem; color: var(--muted); }
-
     .about-text h2 { font-size: 1.6rem; font-weight: 800; color: var(--navy); margin-bottom: 1rem; }
     .about-text p  { color: var(--muted); margin-bottom: 1rem; font-size: .97rem; }
-
     .edu-list { list-style: none; margin-top: .5rem; }
-
-    .edu-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: .7rem;
-      padding: .6rem 0;
-      border-bottom: 1px solid var(--sky-mid);
-      font-size: .92rem;
-      color: var(--text);
-    }
+    .edu-list li { display: flex; align-items: flex-start; gap: .7rem; padding: .6rem 0; border-bottom: 1px solid var(--sky-mid); font-size: .92rem; color: var(--text); }
     .edu-list li:last-child { border-bottom: none; }
-
     .edu-list .deg { font-weight: 700; color: var(--navy); }
     .edu-list .yr  { font-size: .78rem; color: var(--muted); margin-left: auto; white-space: nowrap; padding-left: .5rem; }
 
     /* Skills */
-    #skills { background: var(--sky); }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1.2rem;
-    }
-
-    .skill-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 1.4rem 1.2rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      box-shadow: var(--shadow);
-      transition: transform .2s, box-shadow .2s;
-      border: 1px solid transparent;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 28px rgba(26,60,94,.14);
-      border-color: var(--sky-deep);
-    }
-
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; }
+    .skill-card { background: rgba(255,255,255,0.92); border-radius: var(--radius); padding: 1.4rem 1.2rem; display: flex; align-items: flex-start; gap: 1rem; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; border: 1px solid transparent; }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(26,60,94,.14); border-color: var(--sky-deep); }
     .skill-card--wide { grid-column: span 2; }
-
     .skill-icon { font-size: 1.8rem; line-height: 1; flex-shrink: 0; }
-
     .skill-info h4 { font-size: .92rem; font-weight: 700; color: var(--navy); margin-bottom: .2rem; }
     .skill-info p  { font-size: .78rem; color: var(--muted); line-height: 1.4; }
 
-    /* Research Outputs */
-    #research { background: var(--white); }
-
-    .research-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.4rem;
-    }
-
-    .research-card {
-      background: var(--sky);
-      border-radius: var(--radius);
-      padding: 1.6rem 1.4rem;
-      box-shadow: var(--shadow);
-      border-left: 4px solid var(--sky-deep);
-    }
-
-    .research-card .rc-type {
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--navy-soft);
-      margin-bottom: .4rem;
-    }
-
+    /* Research */
+    .research-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.4rem; }
+    .research-card { background: rgba(214,234,248,0.9); border-radius: var(--radius); padding: 1.6rem 1.4rem; box-shadow: var(--shadow); border-left: 4px solid var(--sky-deep); }
+    .research-card .rc-type { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--navy-soft); margin-bottom: .4rem; }
     .research-card h4 { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
     .research-card p  { font-size: .82rem; color: var(--muted); }
 
     /* Contact */
-    #contact { background: var(--sky); }
-
-    .contact-wrapper {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-
+    .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
     .contact-info h3 { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: .8rem; }
     .contact-info p  { color: var(--muted); font-size: .95rem; margin-bottom: 1.5rem; }
-
     .contact-links { display: flex; flex-direction: column; gap: .8rem; }
-
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      text-decoration: none;
-      color: var(--navy-soft);
-      font-weight: 600;
-      font-size: .92rem;
-      transition: color .2s;
-    }
+    .contact-link { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--navy-soft); font-weight: 600; font-size: .92rem; transition: color .2s; }
     .contact-link:hover { color: var(--navy); }
-
-    .contact-link-icon {
-      width: 38px; height: 38px;
-      background: var(--white);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-
-    .contact-form {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 2rem;
-      box-shadow: var(--shadow);
-    }
-
+    .contact-link-icon { width: 38px; height: 38px; background: var(--white); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-form { background: rgba(255,255,255,0.92); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
     .form-group { margin-bottom: 1.1rem; }
-
-    .form-group label {
-      display: block;
-      font-size: .82rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: .35rem;
-      letter-spacing: .03em;
-      text-transform: uppercase;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: .7rem 1rem;
-      background: var(--sky);
-      border: 1.5px solid var(--sky-mid);
-      border-radius: 8px;
-      font-size: .92rem;
-      color: var(--text);
-      font-family: inherit;
-      transition: border-color .2s;
-      outline: none;
-      resize: vertical;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus { border-color: var(--navy-soft); }
-
+    .form-group label { display: block; font-size: .82rem; font-weight: 700; color: var(--navy); margin-bottom: .35rem; letter-spacing: .03em; text-transform: uppercase; }
+    .form-group input, .form-group textarea { width: 100%; padding: .7rem 1rem; background: var(--sky); border: 1.5px solid var(--sky-mid); border-radius: 8px; font-size: .92rem; color: var(--text); font-family: inherit; transition: border-color .2s; outline: none; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--navy-soft); }
     .form-group textarea { min-height: 110px; }
-
-    .form-submit {
-      width: 100%;
-      padding: .8rem;
-      background: var(--navy);
-      color: var(--white);
-      border: none;
-      border-radius: 8px;
-      font-size: .95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background .2s, transform .2s;
-    }
+    .form-submit { width: 100%; padding: .8rem; background: var(--navy); color: var(--white); border: none; border-radius: 8px; font-size: .95rem; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
     .form-submit:hover { background: var(--navy-soft); transform: translateY(-1px); }
 
     /* Footer */
-    footer {
-      background: var(--navy);
-      color: rgba(255,255,255,.65);
-      text-align: center;
-      padding: 1.8rem 1.5rem;
-      font-size: .82rem;
-    }
+    footer { background: var(--navy); color: rgba(255,255,255,.65); text-align: center; padding: 1.8rem 1.5rem; font-size: .82rem; }
     footer span { color: var(--sky-mid); }
 
     /* Responsive */
     @media (max-width: 700px) {
-      .about-grid,
-      .contact-wrapper { grid-template-columns: 1fr; }
+      .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
       .nav-links { gap: 1.2rem; }
       .skill-card--wide { grid-column: span 1; }
     }
@@ -443,137 +130,118 @@ re      0%,100% { transform: translateY(0px) rotate(0deg); opacity: .7; }
 </head>
 <body>
 
-  <!-- Biology background -->
+  <!-- Biology background SVG -->
   <div class="bio-bg" aria-hidden="true">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <style>
-          .bp  { fill: none; stroke: #1a3c5e; stroke-width: 2; }
-          .bpf { fill: #1a3c5e; }
-        </style>
-      </defs>
+      <defs><style>.bp{fill:none;stroke:#1a3c5e;stroke-width:2}.bpf{fill:#1a3c5e}</style></defs>
 
-      <!-- ── DNA helix left ── -->
-      <g class="bio-icon" style="transform-origin:80px 200px">
-        <!-- backbone strands -->
+      <!-- DNA helix left -->
+      <g class="bio-icon" style="transform-origin:80px 260px">
         <path class="bp" d="M60,80 C90,110 50,140 80,170 C110,200 70,230 100,260 C130,290 90,320 120,350 C150,380 110,410 140,440" opacity="0.75"/>
         <path class="bp" d="M100,80 C70,110 110,140 80,170 C50,200 90,230 60,260 C30,290 70,320 40,350 C10,380 50,410 20,440" opacity="0.75"/>
-        <!-- rungs -->
         <line class="bp" x1="68" y1="105" x2="92" y2="105" opacity="0.75"/>
-        <line class="bp" x1="63" y1="135" x2="97" y2="135" opacity="0.75"/>
-        <line class="bp" x1="75" y1="168" x2="85" y2="168" opacity="0.75"/>
-        <line class="bp" x1="80" y1="200" x2="80" y2="200" opacity="0.75"/>
-        <line class="bp" x1="72" y1="230" x2="88" y2="230" opacity="0.75"/>
-        <line class="bp" x1="65" y1="263" x2="95" y2="263" opacity="0.75"/>
-        <line class="bp" x1="75" y1="295" x2="85" y2="295" opacity="0.75"/>
-        <line class="bp" x1="80" y1="328" x2="80" y2="328" opacity="0.75"/>
-        <line class="bp" x1="72" y1="360" x2="110" y2="360" opacity="0.75"/>
-        <line class="bp" x1="65" y1="393" x2="105" y2="393" opacity="0.75"/>
+        <line class="bp" x1="63" y1="137" x2="97" y2="137" opacity="0.75"/>
+        <line class="bp" x1="72" y1="170" x2="88" y2="170" opacity="0.75"/>
+        <line class="bp" x1="74" y1="203" x2="86" y2="203" opacity="0.75"/>
+        <line class="bp" x1="72" y1="233" x2="88" y2="233" opacity="0.75"/>
+        <line class="bp" x1="65" y1="264" x2="95" y2="264" opacity="0.75"/>
+        <line class="bp" x1="75" y1="296" x2="105" y2="296" opacity="0.75"/>
+        <line class="bp" x1="82" y1="329" x2="108" y2="329" opacity="0.75"/>
+        <line class="bp" x1="78" y1="362" x2="112" y2="362" opacity="0.75"/>
+        <line class="bp" x1="68" y1="394" x2="102" y2="394" opacity="0.75"/>
       </g>
 
-      <!-- ── DNA helix right ── -->
-      <g class="bio-icon" style="transform-origin:1360px 500px; animation-delay:-3s">
+      <!-- DNA helix right -->
+      <g class="bio-icon" style="transform-origin:1360px 515px; animation-delay:-3s">
         <path class="bp" d="M1340,380 C1370,410 1330,440 1360,470 C1390,500 1350,530 1380,560 C1410,590 1370,620 1400,650" opacity="0.75"/>
         <path class="bp" d="M1380,380 C1350,410 1390,440 1360,470 C1330,500 1370,530 1340,560 C1310,590 1350,620 1320,650" opacity="0.75"/>
-        <line class="bp" x1="1348" y1="405" x2="1372" y2="405" opacity="0.75"/>
-        <line class="bp" x1="1343" y1="437" x2="1377" y2="437" opacity="0.75"/>
-        <line class="bp" x1="1355" y1="468" x2="1365" y2="468" opacity="0.75"/>
-        <line class="bp" x1="1360" y1="500" x2="1360" y2="500" opacity="0.75"/>
+        <line class="bp" x1="1348" y1="406" x2="1372" y2="406" opacity="0.75"/>
+        <line class="bp" x1="1343" y1="438" x2="1377" y2="438" opacity="0.75"/>
+        <line class="bp" x1="1355" y1="469" x2="1365" y2="469" opacity="0.75"/>
+        <line class="bp" x1="1356" y1="501" x2="1364" y2="501" opacity="0.75"/>
         <line class="bp" x1="1352" y1="532" x2="1368" y2="532" opacity="0.75"/>
-        <line class="bp" x1="1345" y1="563" x2="1375" y2="563" opacity="0.75"/>
-        <line class="bp" x1="1355" y1="595" x2="1365" y2="595" opacity="0.75"/>
-        <line class="bp" x1="1360" y1="628" x2="1360" y2="628" opacity="0.75"/>
+        <line class="bp" x1="1345" y1="564" x2="1375" y2="564" opacity="0.75"/>
+        <line class="bp" x1="1355" y1="596" x2="1375" y2="596" opacity="0.75"/>
+        <line class="bp" x1="1362" y1="628" x2="1378" y2="628" opacity="0.75"/>
       </g>
 
-      <!-- ── Cells / hexagons ── -->
-      <!-- hexagon helper: centre x,y size s => 6 points -->
+      <!-- Cells with nuclei -->
       <g class="bio-icon" style="transform-origin:300px 650px; animation-delay:-2s">
         <polygon class="bp" points="300,610 334,630 334,670 300,690 266,670 266,630" opacity="0.75"/>
-        <!-- nucleus -->
         <circle class="bp" cx="300" cy="650" r="18" opacity="0.75"/>
         <circle class="bpf" cx="300" cy="650" r="6" opacity="0.75"/>
       </g>
-
       <g class="bio-icon" style="transform-origin:1100px 150px; animation-delay:-5s">
         <polygon class="bp" points="1100,110 1134,130 1134,170 1100,190 1066,170 1066,130" opacity="0.75"/>
         <circle class="bp" cx="1100" cy="150" r="18" opacity="0.75"/>
         <circle class="bpf" cx="1100" cy="150" r="6" opacity="0.75"/>
       </g>
-
       <g class="bio-icon" style="transform-origin:700px 820px; animation-delay:-1s">
         <polygon class="bp" points="700,780 734,800 734,840 700,860 666,840 666,800" opacity="0.75"/>
         <circle class="bp" cx="700" cy="820" r="16" opacity="0.75"/>
         <circle class="bpf" cx="700" cy="820" r="5" opacity="0.75"/>
       </g>
 
-      <!-- ── Microscope outline ── -->
+      <!-- Microscope -->
       <g class="bio-icon" style="transform-origin:1250px 720px; animation-delay:-4s">
-        <!-- eyepiece -->
-        <rect class="bp" x="1238" y="660" width="24" height="36" rx="4" opacity="0.75"/>
-        <!-- body tube -->
-        <rect class="bp" x="1243" y="696" width="14" height="30" rx="2" opacity="0.75"/>
-        <!-- arm -->
-        <path class="bp" d="M1250,726 L1250,756 L1230,756" opacity="0.75"/>
-        <!-- stage -->
-        <rect class="bp" x="1210" y="756" width="80" height="8" rx="2" opacity="0.75"/>
-        <!-- base -->
-        <ellipse class="bp" cx="1250" cy="775" rx="38" ry="8" opacity="0.75"/>
-        <!-- objective -->
-        <line class="bp" x1="1250" y1="726" x2="1250" y2="750" opacity="0.75"/>
-        <circle class="bp" cx="1250" cy="752" r="5" opacity="0.75"/>
+        <rect class="bp" x="1238" y="640" width="24" height="36" rx="4" opacity="0.75"/>
+        <rect class="bp" x="1243" y="676" width="14" height="34" rx="2" opacity="0.75"/>
+        <path class="bp" d="M1250,710 L1250,748 L1225,748" opacity="0.75"/>
+        <rect class="bp" x="1205" y="748" width="90" height="9" rx="2" opacity="0.75"/>
+        <ellipse class="bp" cx="1250" cy="768" rx="42" ry="9" opacity="0.75"/>
+        <line class="bp" x1="1250" y1="710" x2="1250" y2="745" opacity="0.75"/>
+        <circle class="bp" cx="1250" cy="747" r="6" opacity="0.75"/>
       </g>
 
-      <!-- ── Molecule dots ── -->
+      <!-- Molecule cluster 1 -->
       <g class="bio-icon" style="transform-origin:500px 120px; animation-delay:-6s">
-        <circle class="bp" cx="500" cy="100" r="10" opacity="0.75"/>
-        <circle class="bp" cx="530" cy="130" r="7"  opacity="0.75"/>
-        <circle class="bp" cx="470" cy="140" r="8"  opacity="0.75"/>
-        <line class="bp" x1="500" y1="100" x2="530" y2="130" opacity="0.75"/>
-        <line class="bp" x1="500" y1="100" x2="470" y2="140" opacity="0.75"/>
-        <line class="bp" x1="530" y1="130" x2="470" y2="140" opacity="0.75"/>
+        <circle class="bp" cx="500" cy="100" r="12" opacity="0.75"/>
+        <circle class="bp" cx="532" cy="132" r="8"  opacity="0.75"/>
+        <circle class="bp" cx="468" cy="138" r="9"  opacity="0.75"/>
+        <line class="bp" x1="500" y1="100" x2="532" y2="132" opacity="0.75"/>
+        <line class="bp" x1="500" y1="100" x2="468" y2="138" opacity="0.75"/>
+        <line class="bp" x1="532" y1="132" x2="468" y2="138" opacity="0.75"/>
       </g>
 
+      <!-- Molecule cluster 2 -->
       <g class="bio-icon" style="transform-origin:900px 400px; animation-delay:-8s">
-        <circle class="bp" cx="900" cy="380" r="9"  opacity="0.75"/>
-        <circle class="bp" cx="926" cy="408" r="6"  opacity="0.75"/>
-        <circle class="bp" cx="874" cy="415" r="7"  opacity="0.75"/>
-        <circle class="bp" cx="912" cy="430" r="5"  opacity="0.75"/>
-        <line class="bp" x1="900" y1="380" x2="926" y2="408" opacity="0.75"/>
-        <line class="bp" x1="900" y1="380" x2="874" y2="415" opacity="0.75"/>
-        <line class="bp" x1="926" y1="408" x2="912" y2="430" opacity="0.75"/>
-        <line class="bp" x1="874" y1="415" x2="912" y2="430" opacity="0.75"/>
+        <circle class="bp" cx="900" cy="380" r="10" opacity="0.75"/>
+        <circle class="bp" cx="928" cy="408" r="7"  opacity="0.75"/>
+        <circle class="bp" cx="872" cy="415" r="8"  opacity="0.75"/>
+        <circle class="bp" cx="914" cy="432" r="6"  opacity="0.75"/>
+        <line class="bp" x1="900" y1="380" x2="928" y2="408" opacity="0.75"/>
+        <line class="bp" x1="900" y1="380" x2="872" y2="415" opacity="0.75"/>
+        <line class="bp" x1="928" y1="408" x2="914" y2="432" opacity="0.75"/>
+        <line class="bp" x1="872" y1="415" x2="914" y2="432" opacity="0.75"/>
       </g>
 
-      <!-- ── Petri dish ── -->
+      <!-- Petri dishes -->
       <g class="bio-icon" style="transform-origin:180px 500px; animation-delay:-7s">
-        <ellipse class="bp" cx="180" cy="500" rx="55" ry="22" opacity="0.75"/>
-        <ellipse class="bp" cx="180" cy="500" rx="40" ry="15" opacity="0.75"/>
-        <!-- colonies -->
-        <circle class="bpf" cx="168" cy="498" r="4" opacity="0.75"/>
-        <circle class="bpf" cx="185" cy="493" r="3" opacity="0.75"/>
-        <circle class="bpf" cx="195" cy="504" r="5" opacity="0.75"/>
-        <circle class="bpf" cx="172" cy="507" r="3" opacity="0.75"/>
+        <ellipse class="bp" cx="180" cy="500" rx="60" ry="24" opacity="0.75"/>
+        <ellipse class="bp" cx="180" cy="500" rx="44" ry="16" opacity="0.75"/>
+        <circle class="bpf" cx="168" cy="498" r="5" opacity="0.75"/>
+        <circle class="bpf" cx="186" cy="492" r="4" opacity="0.75"/>
+        <circle class="bpf" cx="196" cy="505" r="6" opacity="0.75"/>
+        <circle class="bpf" cx="172" cy="508" r="4" opacity="0.75"/>
       </g>
-
       <g class="bio-icon" style="transform-origin:1050px 600px; animation-delay:-2.5s">
-        <ellipse class="bp" cx="1050" cy="600" rx="55" ry="22" opacity="0.75"/>
-        <ellipse class="bp" cx="1050" cy="600" rx="40" ry="15" opacity="0.75"/>
-        <circle class="bpf" cx="1038" cy="598" r="4" opacity="0.75"/>
-        <circle class="bpf" cx="1055" cy="593" r="3" opacity="0.75"/>
-        <circle class="bpf" cx="1065" cy="604" r="5" opacity="0.75"/>
-        <circle class="bpf" cx="1042" cy="607" r="3" opacity="0.75"/>
+        <ellipse class="bp" cx="1050" cy="600" rx="60" ry="24" opacity="0.75"/>
+        <ellipse class="bp" cx="1050" cy="600" rx="44" ry="16" opacity="0.75"/>
+        <circle class="bpf" cx="1038" cy="598" r="5" opacity="0.75"/>
+        <circle class="bpf" cx="1056" cy="592" r="4" opacity="0.75"/>
+        <circle class="bpf" cx="1066" cy="605" r="6" opacity="0.75"/>
+        <circle class="bpf" cx="1042" cy="608" r="4" opacity="0.75"/>
       </g>
 
-      <!-- ── Scattered nucleotide dots ── -->
-      <circle class="bpf" cx="220"  cy="320" r="4" opacity="0.75"/>
-      <circle class="bpf" cx="650"  cy="55"  r="3" opacity="0.75"/>
-      <circle class="bpf" cx="820"  cy="780" r="5" opacity="0.75"/>
-      <circle class="bpf" cx="400"  cy="460" r="3" opacity="0.75"/>
-      <circle class="bpf" cx="1180" cy="350" r="4" opacity="0.75"/>
-      <circle class="bpf" cx="960"  cy="200" r="3" opacity="0.75"/>
-      <circle class="bpf" cx="1300" cy="250" r="5" opacity="0.75"/>
-      <circle class="bpf" cx="560"  cy="700" r="4" opacity="0.75"/>
-
+      <!-- Scattered dots -->
+      <circle class="bpf" cx="220"  cy="320" r="5" opacity="0.75"/>
+      <circle class="bpf" cx="650"  cy="55"  r="4" opacity="0.75"/>
+      <circle class="bpf" cx="820"  cy="780" r="6" opacity="0.75"/>
+      <circle class="bpf" cx="400"  cy="460" r="4" opacity="0.75"/>
+      <circle class="bpf" cx="1180" cy="350" r="5" opacity="0.75"/>
+      <circle class="bpf" cx="960"  cy="200" r="4" opacity="0.75"/>
+      <circle class="bpf" cx="1300" cy="250" r="6" opacity="0.75"/>
+      <circle class="bpf" cx="560"  cy="700" r="5" opacity="0.75"/>
     </svg>
   </div>
 
@@ -593,12 +261,10 @@ re      0%,100% { transform: translateY(0px) rotate(0deg); opacity: .7; }
   <section id="hero">
     <div class="hero-badge">&#x1F9EC; Open to R&amp;D &amp; Clinical Research Roles</div>
     <div class="hero-avatar">
-      <img src="IMG-20260718-WA0010.jpg" alt="Wheljori Fouche graduation photo" />
+      <img src="profile.jpg" alt="Wheljori Fouche graduation photo" />
     </div>
     <h1>Wheljori Fouch&#233;</h1>
-    <p class="hero-subtitle">
-      B.Sc. Biological Sciences &middot; B.Sc. Hons Human Physiology &middot; University of Pretoria
-    </p>
+    <p class="hero-subtitle">B.Sc. Biological Sciences &middot; B.Sc. Hons Human Physiology &middot; University of Pretoria</p>
     <p class="hero-tagline">
       Passionate about cellular physiology and translational research.
       Interested in R&amp;D at pharmaceutical companies and contributing to clinical trials.
@@ -616,59 +282,27 @@ re      0%,100% { transform: translateY(0px) rotate(0deg); opacity: .7; }
       <h2 class="section-title">About Me</h2>
       <div class="section-divider"></div>
       <div class="about-grid">
-
         <div class="about-left">
           <div class="about-card">
             <div class="about-icon">&#x1F393;</div>
             <h3>Education</h3>
             <ul class="edu-list">
-              <li>
-                <span>
-                  <span class="deg">B.Sc. Hons &mdash; Human Physiology</span><br>
-                  University of Pretoria
-                </span>
-                <span class="yr">2025</span>
-              </li>
-              <li>
-                <span>
-                  <span class="deg">B.Sc. &mdash; Biological Sciences</span><br>
-                  University of Pretoria
-                </span>
-                <span class="yr">2020&ndash;2023</span>
-              </li>
+              <li><span><span class="deg">B.Sc. Hons &mdash; Human Physiology</span><br>University of Pretoria</span><span class="yr">2025</span></li>
+              <li><span><span class="deg">B.Sc. &mdash; Biological Sciences</span><br>University of Pretoria</span><span class="yr">2020&ndash;2023</span></li>
             </ul>
           </div>
-
           <div class="about-card">
             <div class="about-icon">&#x1F52C;</div>
             <h3>Research Focus</h3>
             <p>Studying benzimidazole effects on cancer cells in university physiology labs.</p>
           </div>
         </div>
-
         <div class="about-text">
           <h2>Driven by curiosity, guided by science.</h2>
-          <p>
-            I hold a B.Sc. in Biological Sciences and a B.Sc. Honours in Human Physiology,
-            both earned at the University of Pretoria. My academic journey spans biochemistry,
-            cell biology, and pathophysiology theory &mdash; building a rigorous foundation
-            for postgraduate research and industry work.
-          </p>
-          <p>
-            I hold four Anatomy certifications from the University of Michigan covering
-            musculoskeletal, neuroanatomy, gastrointestinal, and cardiovascular systems,
-            alongside a Foundational Project Management certificate from the University of
-            Cape Town. My training also includes clinical research ethics, Good Clinical
-            Practice (GCP), and biomedical research fundamentals through BVGH and TRREE,
-            equipping me to work responsibly within regulated research environments.
-          </p>
-          <p>
-            I am particularly drawn to R&amp;D roles at pharmaceutical companies and
-            opportunities within clinical trials, where scientific rigour translates
-            directly into patient impact.
-          </p>
+          <p>I hold a B.Sc. in Biological Sciences and a B.Sc. Honours in Human Physiology, both earned at the University of Pretoria. My academic journey spans biochemistry, cell biology, and pathophysiology theory &mdash; building a rigorous foundation for postgraduate research and industry work.</p>
+          <p>I hold four Anatomy certifications from the University of Michigan covering musculoskeletal, neuroanatomy, gastrointestinal, and cardiovascular systems, alongside a Foundational Project Management certificate from the University of Cape Town. My training also includes clinical research ethics, Good Clinical Practice (GCP), and biomedical research fundamentals through BVGH and TRREE.</p>
+          <p>I am particularly drawn to R&amp;D roles at pharmaceutical companies and opportunities within clinical trials, where scientific rigour translates directly into patient impact.</p>
         </div>
-
       </div>
     </div>
   </section>
@@ -680,119 +314,20 @@ re      0%,100% { transform: translateY(0px) rotate(0deg); opacity: .7; }
       <h2 class="section-title">Skills &amp; Competencies</h2>
       <div class="section-divider"></div>
       <div class="skills-grid">
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1FAC0;</div>
-          <div class="skill-info">
-            <h4>Human Physiology Theory</h4>
-            <p>Comprehensive understanding of human physiological systems and mechanisms</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F9EB;</div>
-          <div class="skill-info">
-            <h4>Cell Culture</h4>
-            <p>Maintenance, passaging, and experimental manipulation of mammalian cell lines</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F9EA;</div>
-          <div class="skill-info">
-            <h4>MTT Assay</h4>
-            <p>Cell viability and proliferation assessment using colorimetric analysis</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F535;</div>
-          <div class="skill-info">
-            <h4>Crystal Violet Assay</h4>
-            <p>Quantification of adherent cell populations and colony formation</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1FA79;</div>
-          <div class="skill-info">
-            <h4>H&amp;E Staining</h4>
-            <p>Haematoxylin &amp; eosin staining for histological tissue examination</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F52D;</div>
-          <div class="skill-info">
-            <h4>PlasDIC Microscopy</h4>
-            <p>Plasmodium differential interference contrast imaging for live-cell analysis</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F52C;</div>
-          <div class="skill-info">
-            <h4>Microscopy</h4>
-            <p>Brightfield, fluorescence, and phase-contrast microscopic imaging</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F4E1;</div>
-          <div class="skill-info">
-            <h4>Flow Cytometry</h4>
-            <p>Cell sorting, apoptosis detection, and multi-parameter phenotyping</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F4CA;</div>
-          <div class="skill-info">
-            <h4>Data Analysis</h4>
-            <p>Excel for data processing and visualisation; beginner Python (UP Research Commons workshops)</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F4DC;</div>
-          <div class="skill-info">
-            <h4>Clinical Research Ethics &amp; GCP</h4>
-            <p>Research ethics (TRREE) &middot; GCP &middot; Introduction to Clinical Research (Global Health Network)</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F9E0;</div>
-          <div class="skill-info">
-            <h4>Biomedical Research Fundamentals</h4>
-            <p>BVGH GIA Fundamentals of Biomedical Research Parts 1 &amp; 2</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F4CB;</div>
-          <div class="skill-info">
-            <h4>Project Management</h4>
-            <p>Project Management Foundations certificate &mdash; University of Cape Town</p>
-          </div>
-        </div>
-
-        <div class="skill-card skill-card--wide">
-          <div class="skill-icon">&#x1F9B4;</div>
-          <div class="skill-info">
-            <h4>Anatomy &mdash; 4 Certifications (University of Michigan)</h4>
-            <p>Musculoskeletal &middot; Neuroanatomy &middot; Gastrointestinal, Reproductive &amp; Endocrine &middot; Cardiovascular, Respiratory &amp; Urinary Systems</p>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">&#x1F397;&#xFE0F;</div>
-          <div class="skill-info">
-            <h4>Cancer Mentorship</h4>
-            <p>Cancer Mentorship Programme &mdash; University of Pretoria</p>
-          </div>
-        </div>
-
+        <div class="skill-card"><div class="skill-icon">&#x1FAC0;</div><div class="skill-info"><h4>Human Physiology Theory</h4><p>Comprehensive understanding of human physiological systems and mechanisms</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F9EB;</div><div class="skill-info"><h4>Cell Culture</h4><p>Maintenance, passaging, and experimental manipulation of mammalian cell lines</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F9EA;</div><div class="skill-info"><h4>MTT Assay</h4><p>Cell viability and proliferation assessment using colorimetric analysis</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F535;</div><div class="skill-info"><h4>Crystal Violet Assay</h4><p>Quantification of adherent cell populations and colony formation</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1FA79;</div><div class="skill-info"><h4>H&amp;E Staining</h4><p>Haematoxylin &amp; eosin staining for histological tissue examination</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F52D;</div><div class="skill-info"><h4>PlasDIC Microscopy</h4><p>Plasmodium differential interference contrast imaging for live-cell analysis</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F52C;</div><div class="skill-info"><h4>Microscopy</h4><p>Brightfield, fluorescence, and phase-contrast microscopic imaging</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F4E1;</div><div class="skill-info"><h4>Flow Cytometry</h4><p>Cell sorting, apoptosis detection, and multi-parameter phenotyping</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F4CA;</div><div class="skill-info"><h4>Data Analysis</h4><p>Excel for data processing and visualisation; beginner Python (UP Research Commons workshops)</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F4DC;</div><div class="skill-info"><h4>Clinical Research Ethics &amp; GCP</h4><p>Research ethics (TRREE) &middot; GCP &middot; Introduction to Clinical Research (Global Health Network)</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F9E0;</div><div class="skill-info"><h4>Biomedical Research Fundamentals</h4><p>BVGH GIA Fundamentals of Biomedical Research Parts 1 &amp; 2</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F4CB;</div><div class="skill-info"><h4>Project Management</h4><p>Project Management Foundations certificate &mdash; University of Cape Town</p></div></div>
+        <div class="skill-card skill-card--wide"><div class="skill-icon">&#x1F9B4;</div><div class="skill-info"><h4>Anatomy &mdash; 4 Certifications (University of Michigan)</h4><p>Musculoskeletal &middot; Neuroanatomy &middot; Gastrointestinal, Reproductive &amp; Endocrine &middot; Cardiovascular, Respiratory &amp; Urinary Systems</p></div></div>
+        <div class="skill-card"><div class="skill-icon">&#x1F397;&#xFE0F;</div><div class="skill-info"><h4>Cancer Mentorship</h4><p>Cancer Mentorship Programme &mdash; University of Pretoria</p></div></div>
       </div>
     </div>
   </section>
@@ -804,19 +339,8 @@ re      0%,100% { transform: translateY(0px) rotate(0deg); opacity: .7; }
       <h2 class="section-title">Research Outputs</h2>
       <div class="section-divider"></div>
       <div class="research-grid">
-
-        <div class="research-card">
-          <p class="rc-type">Poster Presentation</p>
-          <h4>UP Faculty Day 2025</h4>
-          <p>University of Pretoria &mdash; Department of Physiology Faculty Research Day</p>
-        </div>
-
-        <div class="research-card">
-          <p class="rc-type">Poster Presentation</p>
-          <h4>SACRA Conference 2025</h4>
-          <p>South African Clinical Research Association annual conference</p>
-        </div>
-
+        <div class="research-card"><p class="rc-type">Poster Presentation</p><h4>UP Faculty Day 2025</h4><p>University of Pretoria &mdash; Department of Physiology Faculty Research Day</p></div>
+        <div class="research-card"><p class="rc-type">Poster Presentation</p><h4>SACRA Conference 2025</h4><p>South African Clinical Research Association annual conference</p></div>
       </div>
     </div>
   </section>
@@ -830,44 +354,18 @@ re      0%,100% { transform: translateY(0px) rotate(0deg); opacity: .7; }
       <div class="contact-wrapper">
         <div class="contact-info">
           <h3>Let's connect.</h3>
-          <p>
-            Whether you're a researcher, mentor, or fellow student &mdash; I'd love to
-            hear from you. I'm particularly interested in R&amp;D roles at pharmaceutical
-            companies and opportunities within clinical trials.
-          </p>
+          <p>Whether you're a researcher, mentor, or fellow student &mdash; I'd love to hear from you. I'm particularly interested in R&amp;D roles at pharmaceutical companies and opportunities within clinical trials.</p>
           <div class="contact-links">
-            <a href="mailto:u19016159@tuks.co.za" class="contact-link">
-              <div class="contact-link-icon">&#x2709;&#xFE0F;</div>
-              u19016159@tuks.co.za
-            </a>
-            <a href="tel:+27793617939" class="contact-link">
-              <div class="contact-link-icon">&#x1F4DE;</div>
-              079 361 7939
-            </a>
-            <a href="https://www.linkedin.com/in/wheljori-fouche-81768b1b2" target="_blank" class="contact-link">
-              <div class="contact-link-icon">&#x1F517;</div>
-              linkedin.com/in/wheljori-fouche
-            </a>
-            <a href="#" class="contact-link">
-              <div class="contact-link-icon">&#x1F4C4;</div>
-              Download CV
-            </a>
+            <a href="mailto:u19016159@tuks.co.za" class="contact-link"><div class="contact-link-icon">&#x2709;&#xFE0F;</div>u19016159@tuks.co.za</a>
+            <a href="tel:+27793617939" class="contact-link"><div class="contact-link-icon">&#x1F4DE;</div>079 361 7939</a>
+            <a href="https://www.linkedin.com/in/wheljori-fouche-81768b1b2" target="_blank" class="contact-link"><div class="contact-link-icon">&#x1F517;</div>linkedin.com/in/wheljori-fouche</a>
+            <a href="#" class="contact-link"><div class="contact-link-icon">&#x1F4C4;</div>Download CV</a>
           </div>
         </div>
-
         <form class="contact-form" onsubmit="handleSubmit(event)">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" placeholder="Your name" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" placeholder="you@example.com" required />
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" placeholder="What's on your mind?" required></textarea>
-          </div>
+          <div class="form-group"><label for="name">Name</label><input type="text" id="name" placeholder="Your name" required /></div>
+          <div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="you@example.com" required /></div>
+          <div class="form-group"><label for="message">Message</label><textarea id="message" placeholder="What's on your mind?" required></textarea></div>
           <button type="submit" class="form-submit">Send Message</button>
         </form>
       </div>
@@ -882,36 +380,25 @@ re      0%,100% { transform: translateY(0px) rotate(0deg); opacity: .7; }
   <script>
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-links a');
-
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const id = entry.target.id;
           navLinks.forEach(link => {
-            link.style.color = link.getAttribute('href') === `#${id}`
-              ? 'var(--navy)'
-              : '';
+            link.style.color = link.getAttribute('href') === '#' + id ? 'var(--navy)' : '';
           });
         }
       });
     }, { threshold: 0.45 });
-
     sections.forEach(s => observer.observe(s));
 
     function handleSubmit(e) {
       e.preventDefault();
       const btn = e.target.querySelector('.form-submit');
-      btn.textContent = 'Message Sent ✓';
+      btn.textContent = 'Message Sent \u2713';
       btn.style.background = '#27ae60';
-      setTimeout(() => {
-        btn.textContent = 'Send Message';
-        btn.style.background = '';
-        e.target.reset();
-      }, 3000);
+      setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; e.target.reset(); }, 3000);
     }
   </script>
-
 </body>
 </html>
-
-
